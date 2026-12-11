@@ -15,12 +15,14 @@ targets:
       CODE_SIGNING_ALLOWED: NO
       SWIFT_VERSION: "5.9"
     info:
-      CFBundleDisplayName: AMG Remote
-      UIRequiredDeviceCapabilities:
-        - arm64
-      NSAppTransportSecurity:
-        NSAllowsLocalNetworking: true
-        NSExceptionDomains:
-          127.0.0.1:
-            NSExceptionAllowsInsecureHTTPLoads: true
-      LSApplicationQueriesSchemes: []
+      path: Info.plist
+      properties:
+        CFBundleDisplayName: AMG Remote
+        UIRequiredDeviceCapabilities:
+          - arm64
+        NSAppTransportSecurity:
+          NSAllowsLocalNetworking: true
+          NSExceptionDomains:
+            127.0.0.1:
+              NSExceptionAllowsInsecureHTTPLoads: true
+        LSApplicationQueriesSchemes: []
