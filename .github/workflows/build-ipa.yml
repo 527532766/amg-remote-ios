@@ -34,7 +34,7 @@ jobs:
         run: |
           mkdir -p Payload
           cp -R build/Build/Products/Release-iphoneos/AMGRemote.app Payload/
-          ldid -STrollStore.entitlements Payload/AMGRemote.app/AMGRemote
+          ldid -SAMGRemote/TrollStore.entitlements Payload/AMGRemote.app/AMGRemote
           zip -qr AMGRemote.ipa Payload
 
       - name: Upload IPA
