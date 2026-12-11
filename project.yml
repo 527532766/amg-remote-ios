@@ -1,0 +1,26 @@
+name: AMGRemote
+options:
+  bundleIdPrefix: com.fan
+  deploymentTarget:
+    iOS: "16.0"
+  createIntermediateGroups: true
+targets:
+  AMGRemote:
+    type: application
+    platform: iOS
+    sources:
+      - AMGRemote
+    settings:
+      PRODUCT_BUNDLE_IDENTIFIER: com.fan.amgremote
+      CODE_SIGNING_ALLOWED: NO
+      SWIFT_VERSION: "5.9"
+    info:
+      CFBundleDisplayName: AMG Remote
+      UIRequiredDeviceCapabilities:
+        - arm64
+      NSAppTransportSecurity:
+        NSAllowsLocalNetworking: true
+        NSExceptionDomains:
+          127.0.0.1:
+            NSExceptionAllowsInsecureHTTPLoads: true
+      LSApplicationQueriesSchemes: []

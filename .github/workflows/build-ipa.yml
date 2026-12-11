@@ -1,0 +1,45 @@
+name: Build AMGRemote IPA
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: macos-14
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install build tools
+        run: |
+          brew install xcodegen ldid zip
+
+      - name: Generate Xcode project
+        run: xcodegen generate --spec project.yml
+
+      - name: Build unsigned app
+        run: |
+          xcodebuild \
+            -project AMGRemote.xcodeproj \
+            -scheme AMGRemote \
+            -configuration Release \
+            -sdk iphoneos \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            build
+
+      - name: Fake-sign with TrollStore entitlements and package IPA
+        run: |
+          mkdir -p Payload
+          cp -R build/Build/Products/Release-iphoneos/AMGRemote.app Payload/
+          ldid -STrollStore.entitlements Payload/AMGRemote.app/AMGRemote
+          zip -qr AMGRemote.ipa Payload
+
+      - name: Upload IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: AMGRemote-ipa
+          path: AMGRemote.ipa
+          if-no-files-found: error
